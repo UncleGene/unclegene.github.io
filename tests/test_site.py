@@ -163,7 +163,10 @@ class GeneratorTests(unittest.TestCase):
         by_name['flay-js']['recent_commits'] = history([2018, 2018])
         by_name['rhymes']['recent_commits'] = history([2018])
         rendered = HTML(site.render(self.catalog, self.groups)).domains
-        self.assertEqual(rendered, ['agent-tools', 'health', 'preservation', 'code-quality', 'language', 'talks', 'learning', 'photography', 'security', 'writing'])
+        self.assertEqual(rendered, [
+            'agent-tools', 'health', 'preservation', 'code-quality', 'language',
+            'talks', 'genealogy', 'learning', 'photography', 'security', 'writing',
+        ])
         self.groups['groups'].reverse()
         self.assertEqual(HTML(site.render(self.catalog, self.groups)).domains, rendered)
 
@@ -281,13 +284,14 @@ class MigrationTests(unittest.TestCase):
         self.assertNotIn('renderDeliciousLinks', (ROOT / 'blog/javascripts/octopress.js').read_text())
 
     def test_local_links_and_css_assets_resolve(self):
+        project_pages = ('/concur/', '/bullseye_encyclopedia/', '/kinship-site/')
         for path in [ROOT / 'index.html', *(ROOT / 'blog').rglob('*.html')]:
             source_url = 'https://unclegene.github.io/' + path.relative_to(ROOT).as_posix()
             parsed = HTML(path.read_text())
             self.assertEqual(len(parsed.ids), len(set(parsed.ids)), str(path))
             for link in parsed.links:
                 url = urlsplit(urljoin(source_url, link))
-                if url.netloc != 'unclegene.github.io' or url.path.startswith(('/concur/', '/bullseye_encyclopedia/')):
+                if url.netloc != 'unclegene.github.io' or url.path.startswith(project_pages):
                     continue
                 target = ROOT / url.path.lstrip('/')
                 self.assertTrue(target.is_file() or (target / 'index.html').is_file(), f'{path}: {link}')

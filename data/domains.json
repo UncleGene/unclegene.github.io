@@ -87,6 +87,14 @@
       "repos": [
         "famed"
       ]
+    },
+    {
+      "id": "genealogy",
+      "title": "Genealogy",
+      "description": "Presenting family history research on the web.",
+      "repos": [
+        "kinship-site"
+      ]
     }
   ],
   "overrides": {
