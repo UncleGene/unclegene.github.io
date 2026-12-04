@@ -2,8 +2,8 @@
   "groups": [
     {
       "id": "talks",
-      "title": "Talks & concurrency",
-      "description": "Presentations and experiments in concurrent systems.",
+      "title": "Conference talk",
+      "description": "A Rails concurrency talk and its companion code.",
       "repos": [
         "concur"
       ]
@@ -32,14 +32,6 @@
       "description": "Small applications built around exercises and learning.",
       "repos": [
         "drill"
-      ]
-    },
-    {
-      "id": "writing",
-      "title": "Writing & personal site",
-      "description": "A home for projects and notes from the archive.",
-      "repos": [
-        "unclegene.github.io"
       ]
     },
     {
@@ -108,10 +100,6 @@
       "pages_label": "View slides",
       "video_url": "https://youtu.be/TV5LEjN6d1U",
       "video_embed_url": "https://www.youtube-nocookie.com/embed/TV5LEjN6d1U"
-    },
-    "unclegene.github.io": {
-      "description": "This project directory and the 203 blog archive: notes on services, software design, Ruby, and Rails.",
-      "pages_url": "https://unclegene.github.io/"
     },
     "flay_haml": {
       "description": "The original HAML plugin for Flay; renamed to flay-haml.",

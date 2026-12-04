@@ -98,6 +98,14 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn('&lt;script&gt;', generated)
         self.assertNotIn('<script>', generated)
 
+    def test_build_ignores_the_site_repository_in_an_older_inventory(self):
+        expected = site.render(self.catalog, self.groups)
+        self.catalog['repositories'].append(dict(
+            self.catalog['repositories'][0], name='UncleGene.github.io',
+            html_url='https://github.com/UncleGene/UncleGene.github.io',
+        ))
+        self.assertEqual(site.render(self.catalog, self.groups), expected)
+
     def test_bad_or_duplicate_repository_is_rejected(self):
         repos = self.catalog['repositories']
         with self.assertRaises(ValueError):
@@ -165,7 +173,7 @@ class GeneratorTests(unittest.TestCase):
         rendered = HTML(site.render(self.catalog, self.groups)).domains
         self.assertEqual(rendered, [
             'agent-tools', 'health', 'preservation', 'code-quality', 'language',
-            'talks', 'genealogy', 'learning', 'photography', 'security', 'writing',
+            'talks', 'genealogy', 'learning', 'photography', 'security',
         ])
         self.groups['groups'].reverse()
         self.assertEqual(HTML(site.render(self.catalog, self.groups)).domains, rendered)
@@ -206,14 +214,16 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 2)
         self.assertIn('page=2', fetch.call_args.args[0])
 
-    def test_refresh_excludes_forks_without_breaking_pagination(self):
+    def test_refresh_excludes_forks_and_self_without_breaking_pagination(self):
         rows = api_rows(101)
         for row in rows[:100]:
             row['fork'] = True
             row['has_pages'] = True
+        rows[0].update(name='UncleGene.github.io', fork=False,
+                       html_url='https://github.com/UncleGene/UncleGene.github.io')
         with patch.object(site, 'fetch_json', side_effect=[rows[:100], rows[100:]]) as fetch, \
                 patch.object(site, 'fetch_recent_commits', return_value=[]) as history, \
-                patch.object(site, 'check_pages') as pages:
+                patch.object(site, 'check_pages', return_value=200) as pages:
             result = site.fetch_repositories(self.groups)
         self.assertEqual([repo['name'] for repo in result], ['project-100'])
         self.assertEqual(fetch.call_count, 2)

@@ -14,7 +14,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = 'UncleGene'
-ORIGIN = 'https://unclegene.github.io'
+SITE_REPOSITORY = 'unclegene.github.io'
+ORIGIN = f'https://{SITE_REPOSITORY}'
 RECENCY_WINDOW = 10
 
 
@@ -116,12 +117,12 @@ def fetch_repositories(domains):
         for row in rows:
             if row['private'] or row['owner']['login'].lower() != OWNER.lower():
                 raise ValueError('GitHub returned a private or non-owned repository')
-            if row['fork']:
+            if row['fork'] or row['name'].lower() == SITE_REPOSITORY:
                 continue
             repo = {key: row[key] for key in ('name', 'html_url', 'description', 'language', 'fork', 'archived', 'has_pages')}
             repo['pages'] = None
             if row['has_pages']:
-                default = ORIGIN + '/' if row['name'].lower() == 'unclegene.github.io' else ORIGIN + '/' + row['name'] + '/'
+                default = f"{ORIGIN}/{row['name']}/"
                 override = domains['overrides'].get(row['name'], {})
                 homepage = row.get('homepage')
                 candidate = override.get('pages_url') or (homepage if homepage and homepage.startswith('https://') else default)
@@ -146,8 +147,8 @@ def refresh(path, domains):
 
 
 def render(catalog, domains):
-    repositories = catalog['repositories']
-    validate_repositories(repositories)
+    validate_repositories(catalog['repositories'])
+    repositories = [r for r in catalog['repositories'] if r['name'].lower() != SITE_REPOSITORY]
     by_name = {r['name']: r for r in repositories}
     seen = set()
     groups = []

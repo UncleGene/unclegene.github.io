@@ -737,61 +737,6 @@
           "date": "2013-05-26T20:42:49Z"
         }
       ]
-    },
-    {
-      "name": "unclegene.github.io",
-      "html_url": "https://github.com/UncleGene/unclegene.github.io",
-      "description": "Octopress blog",
-      "language": "HTML",
-      "fork": false,
-      "archived": false,
-      "has_pages": true,
-      "pages": {
-        "url": "https://unclegene.github.io/",
-        "status": 200
-      },
-      "recent_commits": [
-        {
-          "sha": "8923f806347e6abd06bb1f4a7fba3f91b6c550e9",
-          "date": "2026-12-03T23:36:15Z"
-        },
-        {
-          "sha": "34c0a5f33841cd6d87547215791bdaebdf2e3f1e",
-          "date": "2026-11-21T23:53:44Z"
-        },
-        {
-          "sha": "e77945732c2294c459ca390d58591ce3bbb8224a",
-          "date": "2026-11-21T23:50:44Z"
-        },
-        {
-          "sha": "affbf185e65fee0093e3d9a16e82bc7eb1724bdb",
-          "date": "2026-11-21T23:46:49Z"
-        },
-        {
-          "sha": "ac5bbc977f98b130e94e5e9b753ea21ad8b49e1d",
-          "date": "2026-11-21T17:44:10Z"
-        },
-        {
-          "sha": "d8683ca36d6f95651ce45fa8874edade8b8b9a03",
-          "date": "2026-11-21T00:44:44Z"
-        },
-        {
-          "sha": "cedbe89ec41e44a7b77b59dc036227fd4bbac9a2",
-          "date": "2026-10-19T14:52:57Z"
-        },
-        {
-          "sha": "b7cd150b66f2bb85994844168bc407a46859cf24",
-          "date": "2026-10-18T22:22:44Z"
-        },
-        {
-          "sha": "c8c2ddff6c4be8c9e8898a7fcbe65203083686f3",
-          "date": "2026-10-18T22:07:43Z"
-        },
-        {
-          "sha": "ea70b0ddd897ada2b4886fa8f9034451f602a411",
-          "date": "2026-10-15T21:57:33Z"
-        }
-      ]
     }
   ]
 }

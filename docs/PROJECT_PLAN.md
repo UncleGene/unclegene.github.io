@@ -60,10 +60,11 @@ Custom Pages domains require explicit verification rather than guessing.
 
 Status: active. Type: core. Priority: high.
 
-Visitors can browse every public non-fork repository owned by UncleGene at `/`, grouped
-by domain. Each entry has a repository link and a concise factual description.
-Include renamed repositories and this site's repository. Exclude forks
-(user amendment, 2026-11-20). Missing descriptions receive a curated factual summary; do not invent product capabilities.
+Visitors can browse UncleGene's public project repositories at `/`, grouped by
+domain. Each entry has a repository link and a concise factual description.
+Include renamed repositories. Exclude forks and the repository hosting this
+directory (`unclegene.github.io`). Missing descriptions receive a curated
+factual summary. Do not invent product capabilities.
 
 Given the captured inventory, when the homepage renders, then all eligible
 repositories appear exactly once and the groups explain their subject areas.
@@ -194,7 +195,7 @@ are its ordered work, not separate infrastructure-only milestones.
 
 Checks required before acceptance:
 
-- Compare generated entries against all public owned repositories in inventory;
+- Compare generated entries against all eligible repositories in inventory;
   check uniqueness, escaping, grouping and Pages statuses.
 - Check all 15 article bodies survived migration, every original HTML route has
   a working destination, and canonical/archive mappings have no redirect loops.
